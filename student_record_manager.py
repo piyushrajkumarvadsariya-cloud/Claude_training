@@ -125,6 +125,22 @@ def get_top_student():
 
 
 # ─────────────────────────────────────────────
+#  Feature 6: Get all students with grade "A"
+# ─────────────────────────────────────────────
+def get_students_with_grade_a():
+    """Return a list of students who have grade 'A'."""
+    students = load_students()
+    a_students = [s for s in students if s.get("grade") == "A"]
+
+    if not a_students:
+        print("⚠️  No students with grade 'A' found.")
+        return []
+
+    print(f"🌟 Students with grade 'A': {[s['name'] for s in a_students]}")
+    return a_students
+
+
+# ─────────────────────────────────────────────
 #  Feature 5: Load a report from a backup file
 # ─────────────────────────────────────────────
 def load_report(filename):
