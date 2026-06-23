@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Priya Sharma",
+    "age": 16,
+    "grade": "A",
+    "score": 91,
+    "contact_email": "priya.sharma@school.edu",
+    "years_until_graduation": 2
+  },
+  {
+    "name": "Hook Test",
+    "age": 14,
+    "grade": "C",
+    "score": 70,
+    "contact_email": "test@school.edu",
+    "years_until_graduation": 4
+  }
+]

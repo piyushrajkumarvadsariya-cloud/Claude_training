@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -m py_compile \"$CLAUDE_FILE_PATH\""
+          }
+        ],
+        "description": "Syntax-check edited Python files",
+        "filePattern": "*.py"
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -m pytest test_student_record_manager.py -q --tb=short 2>&1 | tail -5"
+          }
+        ],
+        "description": "Run tests after Python file edits",
+        "filePattern": "*.py"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import sys,json; data=json.load(sys.stdin); fp=data.get('tool_input',{}).get('file_path',''); sys.exit(2) if 'students.json' in fp else sys.exit(0)\""
+          }
+        ],
+        "description": "Prevent direct edits to students.json"
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_BASH_COMMAND\" | grep -q 'git commit'; then python -m pytest test_student_record_manager.py -q; fi"
+          }
+        ],
+        "description": "Run tests before git commits"
+      }
+    ]
+  }
+}
